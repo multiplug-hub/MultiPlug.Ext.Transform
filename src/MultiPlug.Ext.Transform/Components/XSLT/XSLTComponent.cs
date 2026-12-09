@@ -39,7 +39,10 @@ namespace MultiPlug.Ext.Transform.Components.XSLT
                 Directory.CreateDirectory(dir);
             }
 
-            File.WriteAllText(XSLTPath, Resources.DefaultXSLT);
+            if(File.Exists(XSLTPath) == false)
+            {
+                File.WriteAllText(XSLTPath, Resources.DefaultXSLT);
+            }
         }
 
         internal void UpdateProperties(XSLTProperties theNewProperties)

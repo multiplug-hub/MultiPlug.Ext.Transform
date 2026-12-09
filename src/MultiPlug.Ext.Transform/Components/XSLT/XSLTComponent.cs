@@ -142,7 +142,7 @@ namespace MultiPlug.Ext.Transform.Components.XSLT
                 Element.InnerText = theSubscriptionEvent.PayloadSubjects[i].Value;
                 IndexElement.AppendChild(Element);
 
-                Element = xmldoc.CreateElement(theSubscriptionEvent.PayloadSubjects[i].Subject);
+                Element = xmldoc.CreateElement(theSubscriptionEvent.PayloadSubjects[i].Subject.Replace(" ", string.Empty));
                 Element.InnerText = theSubscriptionEvent.PayloadSubjects[i].Value;
                 SubjectsElement.AppendChild(Element);
             }

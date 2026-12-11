@@ -2,7 +2,7 @@
 <package >
   <metadata>
     <id>MultiPlug.Ext.Transform</id>
-    <version>1.0.10</version>
+    <version>1.0.11</version>
     <title>Tranformations Extension for the MultiPlug .Net Edge Computing Platform</title>
     <authors>MultiPlugHub</authors>
     <owners>MultiPlugHub</owners>
@@ -12,7 +12,11 @@
     <description>Tranformations Extension for MultiPlug</description>
     <repository type="git" url="https://github.com/multiplug-hub/MultiPlug.Ext.Transform" />
     <license type="expression">MIT</license>
-    <releaseNotes>1.0.10
+    <releaseNotes>1.0.11
+Enhancement https://github.com/multiplug-hub/MultiPlug.Ext.Transform/issues/6
+Bug https://github.com/multiplug-hub/MultiPlug.Ext.Transform/issues/5
+Bug https://github.com/multiplug-hub/MultiPlug.Ext.Transform/issues/4
+1.0.10
 Enhancement https://github.com/multiplug-hub/MultiPlug.Ext.Transform/issues/3
 Enhancement https://github.com/multiplug-hub/MultiPlug.Ext.Transform/issues/2
 Enhancement https://github.com/multiplug-hub/MultiPlug.Ext.Transform/issues/1

@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using System.Web;
 using System.Collections.Generic;
 using MultiPlug.Ext.Transform.Models.Settings.String;
 using MultiPlug.Ext.Transform.Models.Components.String;
@@ -24,7 +25,8 @@ namespace MultiPlug.Ext.Transform.Controllers.Settings.Strings
             {Actions.RemoveLength, new ActionMeta(Actions.RemoveLength, "Remove with Length", 2, "Start Index", "Length") },
             {Actions.Replace, new ActionMeta(Actions.Replace, "Replace", 2, "Old Value", "New Value") },
             {Actions.SubString, new ActionMeta(Actions.SubString, "Substring", 1, "Start Index", string.Empty) },
-            {Actions.SubStringLength, new ActionMeta(Actions.SubStringLength, "Substring with Length", 2, "Start Index", "Length") }
+            {Actions.SubStringLength, new ActionMeta(Actions.SubStringLength, "Substring with Length", 2, "Start Index", "Length") },
+            {Actions.Format, new ActionMeta(Actions.Format, "Format", 1, "String Format using {0} notation", string.Empty) }
         };
 
         private static string isSelected(string theValue, string theCurrentValue)
@@ -66,6 +68,15 @@ namespace MultiPlug.Ext.Transform.Controllers.Settings.Strings
             return theArgCount > 1 ? "text" : "hidden";
         }
 
+        private static string Arg1SpanHelper(int theArgCount)
+        {
+            return theArgCount > 1 ? "span3" : "span6";
+        }
+        private static string Arg2StyleHelper(int theArgCount)
+        {
+            return theArgCount > 1 ? string.Empty : "display:none";
+        }
+
         public static string NewStep(string theActionName, string theArg1, string theArg2)
         {
             ActionMeta ActionMeta = Action[theActionName];
@@ -82,13 +93,13 @@ namespace MultiPlug.Ext.Transform.Controllers.Settings.Strings
                                 " + CreateList(ActionMeta) + @"
                                 </select></div></div>
                             </div>
-                            <div class=""span3"">
+                            <div class=""" + Arg1SpanHelper(ActionMeta.ArgsCount) + @""">
                                 <div class=""row-fluid""><div class=""span12"">" + ActionMeta.Arg1Name + @"</div></div>
-                                <div class=""row-fluid""><div class=""span12""><input name=""StepArg1"" type=""" + Arg1Helper(ActionMeta.ArgsCount) + @""" value=""" + theArg1 + @""" class=""input-block-level""></div></div>
+                                <div class=""row-fluid""><div class=""span12""><input name=""StepArg1"" type=""" + Arg1Helper(ActionMeta.ArgsCount) + @""" value=""" + HttpUtility.HtmlEncode(theArg1) + @""" class=""input-block-level""></div></div>
                             </div>
-                            <div class=""span3"">
+                            <div class=""span3"" style=""" + Arg2StyleHelper(ActionMeta.ArgsCount) + @""">
                                 <div class=""row-fluid""><div class=""span12"">" + ActionMeta.Arg2Name + @"</div></div>
-                                <div class=""row-fluid""><div class=""span12""><input name=""StepArg2"" type=""" + Arg2Helper(ActionMeta.ArgsCount) + @""" value=""" + theArg2 + @""" class=""input-block-level""></div></div>
+                                <div class=""row-fluid""><div class=""span12""><input name=""StepArg2"" type=""" + Arg2Helper(ActionMeta.ArgsCount) + @""" value=""" + HttpUtility.HtmlEncode(theArg2) + @""" class=""input-block-level""></div></div>
                             </div>
                         </div>
                     </li>";

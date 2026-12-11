@@ -85,52 +85,55 @@ namespace MultiPlug.Ext.Transform.Components.String
                     switch (item.Action)
                     {
                         case Actions.ToUpper:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.ToUpper);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.ToUpper);
                             break;
                         case Actions.ToLower:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.ToLower);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.ToLower);
                             break;
                         case Actions.Insert:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.Insert);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.Insert);
                             break;
                         case Actions.Trim:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.Trim);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.Trim);
                             break;
                         case Actions.TrimValue:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.TrimValue);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.TrimValue);
                             break;
                         case Actions.TrimEnd:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.TrimEnd);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.TrimEnd);
                             break;
                         case Actions.TrimStart:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.TrimStart);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.TrimStart);
                             break;
                         case Actions.PadLeft:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.PadLeft);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.PadLeft);
                             break;
                         case Actions.PadLeftValue:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.PadLeftValue);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.PadLeftValue);
                             break;
                         case Actions.PadRight:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.PadRight);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.PadRight);
                             break;
                         case Actions.PadRightValue:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.PadRightValue);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.PadRightValue);
                             break;
                         case Actions.Remove:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.Remove);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.Remove);
                             break;
                         case Actions.RemoveLength:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.RemoveLength);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.RemoveLength);
                             break;
                         case Actions.Replace:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.Replace);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.Replace);
                             break;
                         case Actions.SubString:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.SubString);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.SubString);
                             break;
                         case Actions.SubStringLength:
-                            item.ActionFunction = new Func<string, string, string, string>(StringFunctions.SubStringLength);
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.SubStringLength);
+                            break;
+                        case Actions.Format:
+                            item.ActionFunction = new Func<string, string, string, string[], string>(StringFunctions.Format);
                             break;
                     }
                 }
@@ -169,15 +172,17 @@ namespace MultiPlug.Ext.Transform.Components.String
 
         private void OnEvent(SubscriptionEvent theSubscriptionEvent)
         {
-            foreach (var item in theSubscriptionEvent.PayloadSubjects)
-            {
-                string Result = item.Value;
+            string Result = theSubscriptionEvent.PayloadSubjects.FirstOrDefault().Value;
 
-                foreach(var Step in Steps)
+            if(Result != null)
+            {
+                string[] SubjectValues = theSubscriptionEvent.PayloadSubjects.Select(Subject => Subject.Value).ToArray();
+
+                foreach (var Step in Steps)
                 {
                     try
                     {
-                        Result = Step.ActionFunction(Result, Step.Arg1, Step.Arg2);
+                        Result = Step.ActionFunction(Result, Step.Arg1, Step.Arg2, SubjectValues);
                     }
                     catch
                     {

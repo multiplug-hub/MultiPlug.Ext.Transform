@@ -11,7 +11,7 @@ namespace MultiPlug.Ext.Transform.Models.Components.String
         /// <summary>
         /// Used to speed Lookup
         /// </summary>
-        public Func<string,string,string,string> ActionFunction { get; set; }
+        public Func<string,string,string,string[],string> ActionFunction { get; set; }
         [DataMember]
         public string Arg1 { get; set; }
         [DataMember]

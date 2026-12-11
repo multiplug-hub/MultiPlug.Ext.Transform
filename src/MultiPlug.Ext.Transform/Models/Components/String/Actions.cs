@@ -19,5 +19,6 @@ namespace MultiPlug.Ext.Transform.Models.Components.String
         internal const string Replace = "replace";
         internal const string SubString = "substring";
         internal const string SubStringLength = "substringlength";
+        internal const string Format = "format";
     }
 }
